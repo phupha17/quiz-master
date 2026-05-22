@@ -41,13 +41,67 @@ const questions = [
       { text: '10', correct: false },
       { text: '4',  correct: false }
     ]
+  },
+  {
+    question: 'HTML ย่อมาจากอะไร?',
+    answers: [
+      { text: 'HyperText Markup Language', correct: true  },
+      { text: 'High Tech Modern Language',  correct: false },
+      { text: 'HyperText Making Language',  correct: false },
+      { text: 'Home Tool Markup Language',  correct: false }
+    ]
+  },
+  {
+    question: 'CSS ใช้สำหรับอะไร?',
+    answers: [
+      { text: 'จัดสไตล์และรูปแบบหน้าเว็บ', correct: true  },
+      { text: 'เขียนโปรแกรมฝั่ง Server',    correct: false },
+      { text: 'จัดการฐานข้อมูล',            correct: false },
+      { text: 'สร้าง API',                  correct: false }
+    ]
+  },
+  {
+    question: 'JavaScript เป็นภาษาประเภทใด?',
+    answers: [
+      { text: 'Interpreted / Scripting',  correct: true  },
+      { text: 'Compiled',                 correct: false },
+      { text: 'Assembly',                 correct: false },
+      { text: 'Machine Language',         correct: false }
+    ]
+  },
+  {
+    question: 'ข้อใดคือ tag สำหรับลิงก์ใน HTML?',
+    answers: [
+      { text: '<a>',    correct: true  },
+      { text: '<link>', correct: false },
+      { text: '<href>', correct: false },
+      { text: '<url>',  correct: false }
+    ]
+  },
+  {
+    question: 'คำสั่งใดใช้เลือก element ด้วย id ใน CSS?',
+    answers: [
+      { text: '#id',   correct: true  },
+      { text: '.id',   correct: false },
+      { text: '*id',   correct: false },
+      { text: '@id',   correct: false }
+    ]
+  },
+  {
+    question: 'Git คืออะไร?',
+    answers: [
+      { text: 'ระบบควบคุมเวอร์ชัน (Version Control)',  correct: true  },
+      { text: 'โปรแกรม Code Editor',                   correct: false },
+      { text: 'ภาษาโปรแกรมมิ่ง',                      correct: false },
+      { text: 'เว็บเบราว์เซอร์',                       correct: false }
+    ]
   }
 ];
 
 // ──────────────────────────────
 // ค่าคงที่
 // ──────────────────────────────
-const TIMER_MAX    = 15;         // วินาทีต่อข้อ
+const TIMER_MAX    = 10;         // วินาทีต่อข้อ
 const CIRCUMFERENCE = 2 * Math.PI * 18; // เส้นรอบวง SVG (r=18)
 const LABELS        = ['A', 'B', 'C', 'D'];
 
@@ -229,8 +283,8 @@ function selectAnswer(btn) {
   });
 
   if (isCorrect) {
-    // คะแนนโบนัสตามความเร็ว: 50 base + สูงสุด 50 bonus
-    const bonus = 50 + Math.round((timeLeft / TIMER_MAX) * 50);
+    // คะแนนต่อข้อ = 1 คะแนน
+    const bonus = 1;
     score += bonus;
     streak++;
     el.scoreDisplay.textContent = score;
